@@ -17,3 +17,6 @@ Exercises are instances of ExerciseTypes meaning they store information that a C
 
 **Sets**  
 This is the collection that stores the actual data. Sets consists of many MotionGroups which in turn consists of many Motions which in turn holds a number of DataSamples.
+
+
+![Data structure](https://github.com/1080Motion/API/blob/master/docs/Images/API%20Collections.png)
