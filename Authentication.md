@@ -1,4 +1,4 @@
-The API uses token based authentication using the JWT Bearer scheme. 
+The API uses token based authentication using the [JWT Bearer](https://jwt.io) scheme. 
 
 ## Token access
 To obtain a new token make an unauthenticated call to the below api endpoint:  
@@ -11,8 +11,3 @@ The AuthToken response contains the the bearer token. Using this token clients a
 To construct an authenticated client you need to create an authentication header according to the following:
 
 `Authorization: Bearer <token>`
-
-
-
-
-https://jwt.io/
