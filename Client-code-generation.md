@@ -1,0 +1,1 @@
+Client code for querying the API can be automatically generated for a wide range of programming languages using the proto files. The steps required to generate client code is out of scope for this wiki but a lot of info can be found on the internet if you search for "grpc client code generation".
