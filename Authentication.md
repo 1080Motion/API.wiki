@@ -12,4 +12,4 @@ To construct an authenticated client you need to create an authentication header
 
 `Authorization: 1080Motion <token>`
 
-Using this token clients are able to query data related to one instructor account at a time.
+Using the token clients are able to query data related to one instructor account at a time.
