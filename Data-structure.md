@@ -28,6 +28,6 @@ The training data is grouped into `MotionGroups` which in turn consists of many 
 * The `DataSample` contains the actual sampled data from the machine(s). During workout or running, the machine continuously record these at a very high rate (around 300Hz). These samples are what is used to calculate the aggregated values mentioned above.
 
 ### Examples
-* A single linear run on the 1080 sprint will consist of *one MotionGroup* containing *one Motion* which has a list of thousands of DataSamples.
-* A biceps curl from the 1080 quantum will consist of *one MotionGroup*, containing *two Motions* (one concentric, one eccentric) which each has a list of a few hundred of DataSamples.
-* A bilateral squat using a 1080 quantum synchro smith setup will contain *two MotionGroup* (one for each machine), each with *two Motions* (one concentric, one eccentric) and each Motion has its list of DataSamples.
+* A single linear run on the 1080 sprint will consist of *one* `MotionGroup` containing *one* `Motion` which has a list of *several hundred*, or even *thousands* of `DataSample`.
+* A biceps curl from the 1080 quantum will consist of *one* `MotionGroup`, containing *two* `Motion` (one concentric, one eccentric) where each has a list of a *few hundred* `DataSample`.
+* A bilateral squat using a 1080 quantum synchro smith setup will contain *two MotionGroup* (one for each machine), each with *two Motions* (one concentric, one eccentric) and each Motion has its list of a *few hundred* `DataSample`.
