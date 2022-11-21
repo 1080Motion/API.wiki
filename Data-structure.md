@@ -1,5 +1,6 @@
 The API exposes collections of data in a similar fashion to how it is stored in the databases. Below is a short description of the data structure and how they are related to each other. For a detailed description of each property in each collection please look at the proto files.
 
+## Data types
 **Instructors**  
 The instructor collection is the top-most collection and this is also equal to an account.
 
@@ -16,8 +17,17 @@ The ExerciseTypes collections contains name, instructions etc for the different 
 Exercises are instances of ExerciseTypes meaning they store information that a Client has performed a specific ExerciseType at some date and time.
 
 **Sets**  
-This is the collection that stores the actual data. Sets consists of many MotionGroups which in turn consists of many Motions which in turn holds a number of DataSamples.
-
-
+This is the collection that stores the actual data. A set is explicitly created in the trainitest software and always belongs to an exercise. It is in the set that the training data gets recorded.
 
 ![Data structure](https://github.com/1080Motion/API/blob/master/docs/Images/API%20Collections.png)
+
+## Training data
+The training data is grouped into `MotionGroups` which in turn consists of many `Motions` which in turn holds a number of `DataSamples`:
+* A `MotionGroup` corresponds to a rep (for a repetition style exercise) or a single run (for a linear or change of direction type exercise). There's very little data associated with the motion group.
+* The `Motion` object corresponds to a single motion inside a rep (or run). It contains aggregated values for the entire motion such as average force, total time and distance etc. 
+* The `DataSample` contains the actual sampled data from the machine(s). During workout or running, the machine continuously record these at a very high rate (around 300Hz). These samples are what is used to calculate the aggregated values mentioned above.
+
+### Examples
+* A single linear run on the 1080 sprint will consist of *one MotionGroup* containing *one Motion* which has a list of thousands of DataSamples.
+* A biceps curl from the 1080 quantum will consist of *one MotionGroup*, containing *two Motions* (one concentric, one eccentric) which each has a list of a few hundred of DataSamples.
+* A bilateral squat using a 1080 quantum synchro smith setup will contain *two MotionGroup* (one for each machine), each with *two Motions* (one concentric, one eccentric) and each Motion has its list of DataSamples.
