@@ -31,3 +31,15 @@ The training data is grouped into `MotionGroups` which in turn consists of many 
 * A single linear run on the 1080 sprint will consist of *one* `MotionGroup` containing *one* `Motion` which has a list of *several hundred*, or even *thousands* of `DataSample`.
 * A biceps curl from the 1080 quantum will consist of *one* `MotionGroup`, containing *two* `Motion` (one concentric, one eccentric) where each has a list of a *few hundred* `DataSample`.
 * A bilateral squat using a 1080 quantum synchro smith setup will contain *two MotionGroup* (one for each machine), each with *two Motions* (one concentric, one eccentric) and each Motion has its list of a *few hundred* `DataSample`.
+
+### Data samples
+The samples that comprise the Motion object are defined as such:
+
+| Field        | Unit            | Description                                                                                                                                                                                                                    |
+|--------------|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Position     | Meters (m)         | The position of the cord relative to the calibrated zero position. Values are increasing when moving away from the machine, decreasing when moving towards the machine. Note that this is different from the _accumulated distance_, which is often what is used as an x-axis when plotting the data, especially for sprint runs. |
+| Speed        | Meters/second (m/s)  | The speed the cord was moving when this sample was acquired. **Note:** the value includes direction so it is technically a velocity. Negative value means moving towards the machine, positive means moving away from the machine. |
+| Acceleration | Meters/second/second (m/s<sup>2</sup>)| Acceleration at the time of this sample.                                                                                                                                                                                       |
+| Force        | Newton (N)         | The measured force for this sample                                                                                                                                                                                             |
+| Power        | Watts (W)          | The amount of power for this sample.                                                                                                                                                                                           |
+| Time         | Seconds (s)        | The amount of time that has passed since the previous sample in the Motion. Will be 0 for the first sample of the motion.                                                                                                      |
