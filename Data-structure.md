@@ -13,6 +13,18 @@ Sessions are meant to be a collection of exercises done on the same day and occa
 **ExerciseTypes**  
 The ExerciseTypes collections contains name, instructions etc for the different types of exercises in the system. Think of this collection as the exercise library.
 
+Every exercise type belongs to one of the five built in **arch types** that controls (Name / "Display Name"):
+ 1. SingleRepetitions / "Single"
+ 2. SyncroRepetitions / "Synchro"
+ 3. SmithRepetitions / "Synchro Smith"
+ 4. LinearSprint / "Linear"
+ 5. ShuttleRun / "Change of Direction"
+
+There is a property called `presentation_type` that will have one of the following three values:
+ * `LINEAR` - Single direction running on the 1080 sprint.
+ * `CHANGE_OF_DIRECTION` - Shuttle run/Change of Direction on the 1080 sprint. 
+ * `REPETITIONS` - Reps style exercise, typically on the 1080 quantum. This also includes synchro and synchro smith exercises like squats and bench press.
+
 **Exercises**  
 Exercises are instances of ExerciseTypes meaning they store information that a Client has performed a specific ExerciseType at some date and time.
 
