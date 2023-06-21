@@ -42,7 +42,7 @@ The training data is grouped into `MotionGroups` which in turn consists of many 
 ### Examples
 * A single linear run on the 1080 sprint will consist of *one* `MotionGroup` containing *one* `Motion` which has a list of *several hundred*, or even *thousands* of `DataSample`.
 * A biceps curl from the 1080 quantum will consist of *one* `MotionGroup`, containing *two* `Motion` (one concentric, one eccentric) where each has a list of a *few hundred* `DataSample`.
-* A bilateral squat using a 1080 quantum synchro smith setup will contain *two MotionGroup* (one for each machine), each with *two Motions* (one concentric, one eccentric) and each Motion has its list of a *few hundred* `DataSample`.
+* A bilateral squat using a 1080 quantum synchro smith setup will contain *one* `MotionGroup`, containing (up to) *four* `Motion` (one concentric, one eccentric for each machine) and each Motion has its list of a *few hundred* `DataSample`.
 
 ### Data samples
 The samples that comprise the Motion object are defined as such:
