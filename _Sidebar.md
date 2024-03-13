@@ -11,7 +11,7 @@
 [auth]: https://github.com/1080Motion/API/wiki/Authentication
 [auth-grpc]: https://github.com/1080Motion/API/wiki/Authentication-(grpc)
 [auth-web]: https://github.com/1080Motion/API/wiki/Authentication-(web)
-[code-gen]: https://github.com/1080Motion/API/wiki/Client-code-generation
+[code-gen]: https://github.com/1080Motion/API/wiki/Client-code-generation-(grpc)
 [data-structure]: https://github.com/1080Motion/API/wiki/Data-structure
 [extract-data-samples]: https://github.com/1080Motion/API/wiki/DataSamples-(web-api)
 
