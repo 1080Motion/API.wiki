@@ -1,11 +1,15 @@
 # Contents
 * [Home][home]
-* [Client code generation][code-gen]
+* [Client code generation (grpc)][code-gen]
 * [Authentication][auth]
+  - [Grpc API][auth-grpc]
+  - [Web API][auth-grpc]
 * [Data structure][data-structure]
 
 [home]: https://github.com/1080Motion/API/wiki/Home
 [auth]: https://github.com/1080Motion/API/wiki/Authentication
+[auth-grpc]: https://github.com/1080Motion/API/wiki/AuthenticationGrpc
+[auth-web]: https://github.com/1080Motion/API/wiki/AuthenticationWeb
 [code-gen]: https://github.com/1080Motion/API/wiki/Client-code-generation
 [data-structure]: https://github.com/1080Motion/API/wiki/Data-structure
 
