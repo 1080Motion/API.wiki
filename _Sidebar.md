@@ -8,8 +8,8 @@
 
 [home]: https://github.com/1080Motion/API/wiki/Home
 [auth]: https://github.com/1080Motion/API/wiki/Authentication
-[auth-grpc]: https://github.com/1080Motion/API/wiki/AuthenticationGrpc
-[auth-web]: https://github.com/1080Motion/API/wiki/AuthenticationWeb
+[auth-grpc]: https://github.com/1080Motion/API/wiki/Authentication-(grpc)
+[auth-web]: https://github.com/1080Motion/API/wiki/Authentication-(web)
 [code-gen]: https://github.com/1080Motion/API/wiki/Client-code-generation
 [data-structure]: https://github.com/1080Motion/API/wiki/Data-structure
 
