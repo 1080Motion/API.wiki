@@ -5,6 +5,7 @@
   - [Grpc API][auth-grpc]
   - [Web API][auth-web]
 * [Data structure][data-structure]
+  - [Extract data samples (Web API)][extract-data-samples]
 
 [home]: https://github.com/1080Motion/API/wiki/Home
 [auth]: https://github.com/1080Motion/API/wiki/Authentication
@@ -12,6 +13,7 @@
 [auth-web]: https://github.com/1080Motion/API/wiki/Authentication-(web)
 [code-gen]: https://github.com/1080Motion/API/wiki/Client-code-generation
 [data-structure]: https://github.com/1080Motion/API/wiki/Data-structure
+[extract-data-samples]: https://github.com/1080Motion/API/wiki/DataSamples-(web-api)
 
 # Relevant links
 * [gRPC](https://grpc.io/)
