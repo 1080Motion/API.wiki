@@ -16,6 +16,8 @@ The binary data represent the samples packed into a byte array:
 * This means that each sample is occupying `5 * 4 = 20 bytes`
 * Total number of samples is therefore `byte array length / 20`
 
+See [Data Structure/Samples](https://github.com/1080Motion/API/wiki/Data-structure#data-samples) for more details about the individual values.
+
 ## Examples
 ### .NET/C#
 In C#, it's easiest to use the [BinaryReader](https://learn.microsoft.com/en-us/dotnet/api/system.io.binaryreader) to extract the data
