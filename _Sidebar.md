@@ -3,7 +3,7 @@
 * [Client code generation (grpc)][code-gen]
 * [Authentication][auth]
   - [Grpc API][auth-grpc]
-  - [Web API][auth-grpc]
+  - [Web API][auth-web]
 * [Data structure][data-structure]
 
 [home]: https://github.com/1080Motion/API/wiki/Home
