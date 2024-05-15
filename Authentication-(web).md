@@ -12,7 +12,7 @@ var client = new HttpClient();
 // Add the header automatically to all requests from here on
 client.DefaultRequestHeaders.Add("X-1080-API-Key", "<your-key-here>");
 // Start querying the API
-var exerciseLibrary = client.GetStringAsync("https://publicapi-web.1080motion.com/ExerciseType");
+var exerciseLibrary = client.GetStringAsync("https://publicapi.1080motion.com/ExerciseType");
 ```
 
 ## In Python
@@ -27,12 +27,12 @@ headers = {
 # Optional parameters
 params = { }
 
-response = requests.get("https://publicapi-web.1080motion.com/Exercises", headers=headers, params=params)
+response = requests.get("https://publicapi.1080motion.com/Exercises", headers=headers, params=params)
 ```
 ## R
 
 ```R
-httr::GET('https://publicapi-web.1080motion.com/Exercises', 
+httr::GET('https://publicapi.1080motion.com/Exercises', 
       accept_json(), 
       add_headers('X-1080-API-Key' = '<your-key-here>'))
 ```
@@ -40,5 +40,5 @@ httr::GET('https://publicapi-web.1080motion.com/Exercises',
 ## Curl command line
 
 ```bash
-curl -X GET --header 'X-1080-API-Key: <your-key-here>' 'https://publicapi-web.1080motion.com/Exercises'
+curl -X GET --header 'X-1080-API-Key: <your-key-here>' 'https://publicapi.1080motion.com/Exercises'
 ```
