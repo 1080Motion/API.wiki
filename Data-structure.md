@@ -1,4 +1,4 @@
-The API exposes collections of data in a similar fashion to how it is stored in the databases. Below is a short description of the data structure and how they are related to each other. For a detailed description of each property in each collection please look at the proto files.
+The API exposes collections of data in a similar fashion to how it is stored in the databases. Below is a short description of the data structure and how they are related to each other. For a detailed description of each property in each collection please look at the [proto files](https://github.com/1080Motion/API/tree/master/Protos) (gRPC) or the [swagger API documentation](https://publicapi.1080motion.com/swagger/index.html) (web api).
 
 ## Data types
 **Instructors**  
@@ -8,12 +8,14 @@ The instructor collection is the top-most collection and this is also equal to a
 The client collection holds information related to clients. Clients are the actual users in the system (athletes, patients etc).
 
 **Sessions**  
-Sessions are meant to be a collection of exercises done on the same day and occasion. A note however is that there is no technical limitations for storing exercise data from different dates in the same Session.
+Sessions are meant to be a collection of exercises done on the same day and occasion. A note however is that there is no technical limitations for storing exercise data from different dates in the same Session. 
+
+> Note: Each session belongs to a single client. If multiple clients exercised at the same time, they will each have their own session with its own exercises and sets inside.
 
 **ExerciseTypes**  
 The ExerciseTypes collections contains name, instructions etc for the different types of exercises in the system. Think of this collection as the exercise library.
 
-Every exercise type belongs to one of the five built in **arch types** that controls (Name / "Display Name"):
+Every exercise type belongs to one of the five built in **arch types** that controls how the exercise type is treated by the software (Name / "Display Name"):
  1. SingleRepetitions / "Single"
  2. SyncroRepetitions / "Synchro"
  3. SmithRepetitions / "Synchro Smith"
