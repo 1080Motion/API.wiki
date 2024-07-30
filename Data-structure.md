@@ -4,6 +4,28 @@ The API exposes collections of data in a similar fashion to how it is stored in 
 **Instructors**  
 The instructor collection is the top-most collection and this is also equal to an account.
 
+**ExerciseTypes**  
+This is the exercise library containing all the types of exercises that can be done with the 1080 machines. It contains both the public exercises (provided by 1080 Motion) as well as the ones defined by the instructor that are private to this account.
+
+> **Note:** This is not to be confused with _Exercises_ which are part of the session and groups sets of the same exercise type together.
+
+Each exercise type contains the name of the exercises, along with instructions on how to perform it, if its a bilateral exercise and so on. 
+
+Every exercise type belongs to one of the five built in **arch types** that controls how the exercise type is treated by the software (Name / "Display Name"):
+
+| Name               	| Presentation Name   	| Description                                                                                                       	|
+|--------------------	|---------------------	|-------------------------------------------------------------------------------------------------------------------	|
+| SingleRepetitions  	| Single              	| Repetitions done using a single 1080 machine. Usually a Quantum.                                                  	|
+| SynchroRepetitions 	| Synchro             	| Repetitions done using two connected 1080 quantum machines                                                        	|
+| SmithRepetitions   	| Synchro Smith       	| Similar to _Synchro_ but with a smith press                                                                       	|
+| LinearSprint       	| Linear              	| Horizontal exercises typically done using a 1080 Sprint where the client runs in a single direction               	|
+| ShuttleRun         	| Change of Direction 	| Horizontal change of direction. Similar to _Linear_ but client changes direction one or more times during the run 	|
+
+There is a property called `presentation_type` that will have one of the following three values:
+ * `LINEAR` - Single direction running on the 1080 sprint. Applies to all exercises of arch type `LinearSprint`.
+ * `CHANGE_OF_DIRECTION` - Shuttle run/Change of Direction on the 1080 sprint. Applies to all exercises of arch type `ShuttleRun`.
+ * `REPETITIONS` - Reps style exercise, typically on the 1080 quantum. This also includes synchro and synchro smith exercises like squats and bench press. Applies to all exercises of arch type `SingleRepetitions`, `SynchroRepetitions` and `SmithRepetitions`.
+
 **Clients**  
 The client collection holds information related to clients. Clients are the actual users in the system (athletes, patients etc).
 
@@ -12,23 +34,9 @@ Sessions are meant to be a collection of exercises done on the same day and occa
 
 > Note: Each session belongs to a single client. If multiple clients exercised at the same time, they will each have their own session with its own exercises and sets inside.
 
-**ExerciseTypes**  
-The ExerciseTypes collections contains name, instructions etc for the different types of exercises in the system. Think of this collection as the exercise library.
-
-Every exercise type belongs to one of the five built in **arch types** that controls how the exercise type is treated by the software (Name / "Display Name"):
- 1. SingleRepetitions / "Single"
- 2. SyncroRepetitions / "Synchro"
- 3. SmithRepetitions / "Synchro Smith"
- 4. LinearSprint / "Linear"
- 5. ShuttleRun / "Change of Direction"
-
-There is a property called `presentation_type` that will have one of the following three values:
- * `LINEAR` - Single direction running on the 1080 sprint.
- * `CHANGE_OF_DIRECTION` - Shuttle run/Change of Direction on the 1080 sprint. 
- * `REPETITIONS` - Reps style exercise, typically on the 1080 quantum. This also includes synchro and synchro smith exercises like squats and bench press.
-
 **Exercises**  
 Exercises are instances of ExerciseTypes meaning they store information that a Client has performed a specific ExerciseType at some date and time.
+They are used to group sets of the same exercise type together inside a session.
 
 **Sets**  
 This is the collection that stores the actual data. A set is explicitly created in the trainitest software and always belongs to an exercise. It is in the set that the training data gets recorded.
