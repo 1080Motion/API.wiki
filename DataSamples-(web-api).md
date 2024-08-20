@@ -70,7 +70,30 @@ private static PublicDataSample[] DeserializeList(BinaryReader reader, int numSa
 ```
 
 ### Python
-This example uses `base64.b64decode` to convert the string to a byte array and then `struct.unpack` to extract the individual values
+These examples uses `base64.b64decode` to convert the string to a byte array and then `struct.unpack` to extract the individual values
+
+The first example comes from the [Python sample](https://github.com/1080Motion/API/blob/master/Samples/webapp-python).
+```python
+    # Decode sample data
+    # :param sample_data: sampledata is base64 encoded. Each sample consists of 5 floating point values (32bit); i.e., * 4 = 20 bytes. Note: the total number of samples is therefore "byte array length / 20"
+    def _decode_sample_data(self, sample_data):
+        decoded_data = base64.b64decode(sample_data)
+    
+        # Use struct.unpack to unpack all data at once into a big array of 32bit floating point numbers
+        n_samples = len(decoded_data) // 20
+        unpacked_data = struct.unpack(f"<{n_samples * 5}f", decoded_data)
+    
+        # Extract the individual parts using slicing (Take every fifth element and returns as a new array)
+        time_since_start = unpacked_data[0::5]
+        position = unpacked_data[1::5]
+        speed = unpacked_data[2::5]
+        acceleration = unpacked_data[3::5]
+        force = unpacked_data[4::5]
+
+        return time_since_start, position, speed, acceleration, force
+```
+
+Here is another version that loops over the data and extracts one sample at a time
 ```python
 # Decode sample data
 # :param sample_data: sampledata is base64 encoded. Each sample consists of 5 floating point values (32bit); i.e., * 4 = 20 bytes. Note: the total number of samples is therefore "byte array length / 20"
@@ -92,7 +115,32 @@ def _decode_sample_data(self, sample_data):
   
     return time_since_start, position, speed, acceleration, force
 ```
-
+### R Language
+This is part of the [R sample](https://github.com/1080Motion/API/blob/master/Samples/webbapp-R/)
+```R
+# Decode sample data from base64
+decode_sample_data <- function(sample_data) {
+  # Decode the base64 encoded string
+  decoded_data <- base64enc::base64decode(sample_data)
+  
+  # Calculate the number of samples (each sample is 20 bytes)
+  num_samples <- length(decoded_data) / 20
+  
+  # raw data -> raw vector
+  raw_vector <- as.raw(decoded_data)
+  unpacked_data <- readBin(raw_vector, what = "numeric", n = num_samples * 5, size = 4, endian = "little")
+  
+  # Extract the data
+  time_since_start <- unpacked_data[seq(1, length(unpacked_data), by = 5)]
+  position <- unpacked_data[seq(2, length(unpacked_data), by = 5)]
+  speed <- unpacked_data[seq(3, length(unpacked_data), by = 5)]
+  acceleration <- unpacked_data[seq(4, length(unpacked_data), by = 5)]
+  force <- unpacked_data[seq(5, length(unpacked_data), by = 5)]
+  
+  # Return the results as a list
+  list(time_since_start = time_since_start, position = position, speed = speed, acceleration = acceleration, force = force)
+}
+```
 ## Other languages
 
 If you have access the API using another language than above, consider sharing your code with 1080 motion so it can be put here to benefit other users. Just add an [issue here on github](https://github.com/1080Motion/API/issues) with your code.
