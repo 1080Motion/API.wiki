@@ -1,6 +1,7 @@
-Welcome to the 1080Motion API wiki! 
+The documentation for the 1080 Motion Public API has moved to the 1080 Motion documentation site:
 
-We hope the information contained herein will be enough to get you started querying data. If not please contact us at api@1080motion.com and we will be happy to answer your questions.
+**[Public API documentation](https://docs.1080motion.com/docs/data-and-integrations/public-api)**
 
-Use the table of contents to the right to read more, or look at [sample code](https://github.com/1080Motion/API/tree/master/Samples) provided by us.
+[Sample code](https://github.com/1080Motion/API/tree/master/Samples) and the gRPC [.proto files](https://github.com/1080Motion/API/tree/master/Protos) are still in this repository.
 
+If you have questions, contact us at api@1080motion.com.

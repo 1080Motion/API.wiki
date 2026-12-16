@@ -1,20 +1,11 @@
-# Contents
-* [Home][home]
-* [Client code generation (grpc)][code-gen]
-* [Authentication][auth]
-  - [Grpc API][auth-grpc]
-  - [Web API][auth-web]
-* [Data structure][data-structure]
-  - [Extract data samples (Web API)][extract-data-samples]
+# Documentation
+* [Public API](https://docs.1080motion.com/docs/data-and-integrations/public-api)
+* [API Keys](https://docs.1080motion.com/docs/data-and-integrations/public-api/api-keys)
+* [REST API v2 (Beta)](https://docs.1080motion.com/docs/data-and-integrations/public-api/rest-api-v2)
+* [REST API v1](https://docs.1080motion.com/docs/data-and-integrations/public-api/rest-api-v1)
+* [Raw Data Samples](https://docs.1080motion.com/docs/data-and-integrations/public-api/raw-data-samples)
+* [gRPC API (Legacy)](https://docs.1080motion.com/docs/data-and-integrations/public-api/grpc-api)
 
-[home]: https://github.com/1080Motion/API/wiki/Home
-[auth]: https://github.com/1080Motion/API/wiki/Authentication
-[auth-grpc]: https://github.com/1080Motion/API/wiki/Authentication-(grpc)
-[auth-web]: https://github.com/1080Motion/API/wiki/Authentication-(web)
-[code-gen]: https://github.com/1080Motion/API/wiki/Client-code-generation-(grpc)
-[data-structure]: https://github.com/1080Motion/API/wiki/Data-structure
-[extract-data-samples]: https://github.com/1080Motion/API/wiki/DataSamples-(web-api)
-
-# Relevant links
-* [gRPC](https://grpc.io/)
-* [Protocol buffers](https://developers.google.com/protocol-buffers/docs/proto3)
+# In this repository
+* [Sample code](https://github.com/1080Motion/API/tree/master/Samples)
+* [.proto files](https://github.com/1080Motion/API/tree/master/Protos)
